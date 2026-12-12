@@ -1,35 +1,27 @@
-# Credit Card Default Prediction
+# 💳 Credit Card Default Prediction System
 
-A Machine Learning project that predicts whether credit card customers are likely to default on their payments, using Python, Scikit-learn and Streamlit.
+An end-to-end Machine Learning project that predicts whether a credit card customer is likely to default on their next payment. The application supports both individual customer predictions and bulk predictions through CSV file uploads.
 
 ## 🚀 Live Application
 
-**Try the application here:**
-
-[Credit Card Default Prediction – Live Demo](https://credit-card-default-prediction-3utbfsxkdekbsc8zx5d94y.streamlit.app/)
+[Open the Credit Card Default Prediction App](https://credit-card-default-prediction-3utbfsxkdekbsc8zx5d94y.streamlit.app/)
 
 ## 📌 Project Overview
 
-Credit card default is a major concern for financial institutions because unpaid debts can result in financial losses.
+Credit card default is a major challenge for financial institutions. Identifying customers who may fail to make their payments can help banks improve credit risk assessment and make better lending decisions.
 
-This project uses historical credit card customer data to develop a machine learning model that predicts the likelihood of payment default.
-
-The goal is to demonstrate how data analysis and machine learning can support credit risk assessment and decision-making.
-
-## 🎯 Problem Statement
-
-Financial institutions need reliable ways to identify customers who may fail to meet their credit card payment obligations.
-
-This project explores how machine learning can use customer information, repayment history, bill amounts and previous payment amounts to predict potential defaults.
+This project uses machine learning to predict the likelihood of credit card payment default based on customer information, repayment history, bill amounts, and previous payment amounts.
 
 ## 🎯 Project Objectives
 
-- Clean and prepare the credit card dataset.
+- Analyse credit card customer data.
+- Identify patterns associated with payment default.
+- Clean and preprocess the dataset.
 - Perform Exploratory Data Analysis (EDA).
-- Identify patterns and trends in customer repayment behaviour.
-- Compare different machine learning algorithms.
-- Train and evaluate a predictive model.
-- Develop an interactive web application for making predictions.
+- Train and compare multiple machine learning models.
+- Develop a predictive system for credit risk assessment.
+- Deploy the model using Streamlit.
+- Support individual and bulk customer predictions.
 
 ## 🛠️ Tools and Technologies
 
@@ -46,53 +38,67 @@ This project explores how machine learning can use customer information, repayme
 
 ## 📊 Dataset
 
-The project uses the UCI Credit Card Default dataset.
+The project uses the UCI Credit Card Default dataset, containing 30,000 customer records.
 
-- Total records: 30,000
-- Target variable: Default payment next month
-- Features include credit limit, age, repayment status, bill amounts and previous payment amounts.
+The dataset includes:
+- Credit limit
+- Customer demographic information
+- Repayment status
+- Bill statement amounts
+- Previous payment amounts
+- Default payment status
 
-## 🤖 Machine Learning Models
+## ⚙️ Machine Learning Models
 
-The following algorithms were compared:
+The following models were trained and compared:
 
 - Logistic Regression
 - Decision Tree
 - Random Forest
 - Support Vector Machine (SVM)
-- Gradient Boosting
+- Gradient Boosting Classifier
 
-**Selected Model:** Gradient Boosting Classifier.
+### Selected Model
 
-## 📈 Model Performance
+Gradient Boosting Classifier
 
-The selected Gradient Boosting model achieved:
+**Model Accuracy: 81.85%**
 
-- Accuracy: 81.85%
+Other evaluation metrics:
 - ROC-AUC: 0.7802
 - Default-class precision: 0.67
 - Default-class recall: 0.36
 - Default-class F1-score: 0.47
 
-The most influential feature was the most recent repayment status (PAY_0).
+Accuracy alone does not tell the full story. The model's recall shows that it misses some customers who actually default, so its predictions should support—not replace—credit risk assessment.
 
 ## 🔍 Key Findings
 
-- Recent repayment behaviour was an important predictor of credit card default.
-- Customers' repayment histories provided useful information for assessing default risk.
-- Gradient Boosting achieved the highest accuracy among the models compared in this project.
+- Recent repayment status was the most influential feature in predicting default.
+- Repayment history provides useful information about customer credit behaviour.
+- Gradient Boosting achieved the best accuracy among the models compared.
+- Further improvements are needed to identify more actual defaulters.
 
-## ⚠️ Model Limitations
+## 💻 Application Features
 
-Although the model achieved 81.85% accuracy, its recall for the default class was approximately 36%.
+The deployed Streamlit application provides two prediction options:
 
-This means the model failed to identify some customers who actually defaulted.
+### 1. Individual Customer Prediction
+- Enter one customer's information.
+- Submit the details for prediction.
+- View the predicted outcome and default probability.
 
-Further improvements could include class-imbalance handling, hyperparameter tuning and additional model evaluation.
+### 2. Bulk Customer Prediction
+- Download a sample CSV template.
+- Prepare customer records using the required columns.
+- Upload a CSV containing multiple customers.
+- Generate predictions for all uploaded records.
+- View a summary of predicted defaults and non-defaults.
+- Download the prediction results as a CSV file.
 
-The model should be treated as a learning and portfolio project, not as a standalone financial decision-making system.
+**Important:** Do not upload real or identifiable customer financial information to this public demonstration application. Use synthetic or anonymised data for testing.
 
-## 💻 Project Structure
+## 📁 Project Structure
 
 ```text
 credit-card-default-prediction/
@@ -108,37 +114,44 @@ credit-card-default-prediction/
 └── .gitignore
 ```
 
-## ▶️ How to Run the Project Locally
+## ▶️ Run Locally
 
-1. Clone the repository:
+Clone the repository:
 
 ```bash
 git clone https://github.com/AKINKUNMI286/credit-card-default-prediction.git
 ```
 
-2. Navigate into the project folder:
+Move into the project directory:
 
 ```bash
 cd credit-card-default-prediction
 ```
 
-3. Install the required dependencies:
+Install the dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-4. Run the Streamlit application:
+Run the application:
 
 ```bash
 streamlit run app.py
 ```
 
+## ⚠️ Limitations
+
+- The model does not identify every customer who will default.
+- The default-class recall is relatively low.
+- Predictions are estimates based on historical data.
+- The model should not be used as the sole basis for real financial decisions.
+
 ## 👨‍💻 Author
 
 **Ademola AKINKUNMI**
 
-Aspiring Data Scientist | Data Analyst
+Aspiring Data Analyst | Data Science Enthusiast
 
 GitHub: [AKINKUNMI286](https://github.com/AKINKUNMI286)
 
