@@ -56,7 +56,6 @@ st.divider()
 
 st.header("Customer Information")
 
-with st.form("customer_form"):
 
     st.subheader("Basic Customer Details")
 
